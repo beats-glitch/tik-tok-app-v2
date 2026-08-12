@@ -4,21 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TikTok Upload Board</title>
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body>
+  <body class="bg-gray-100">
     <div id="root"></div>
 
-    <script type="text/babel" src="src/tiktok-upload-board.jsx"></script>
+    <script type="text/babel" data-type="module" src="./src/tiktok-upload-board.jsx"></script>
+
     <script type="text/babel">
-      // Renders your default exported component to the DOM
-      const App = window.TikTokUploadBoard || window.default;
-      if (App) {
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-      }
+      // Wait for window/imports to settle, then mount the app
+      window.addEventListener('DOMContentLoaded', () => {
+        const rootElement = document.getElementById('root');
+        // If your file uses 'export default ComponentName', Babel mounts it
+        if (window.TikTokUploadBoard) {
+          ReactDOM.createRoot(rootElement).render(<window.TikTokUploadBoard />);
+        }
+      });
     </script>
   </body>
 </html>
